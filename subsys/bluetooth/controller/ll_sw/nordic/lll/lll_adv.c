@@ -1478,10 +1478,6 @@ static struct pdu_adv *chan_prepare(struct lll_adv *lll)
 
 	lll->chan_map_curr &= (lll->chan_map_curr - 1);
 
-	//int a = lll->chan_map_curr;
-
-	//printk("a: %3i %3i\n", 36+chan, a);
-
 	lll_chan_set(36 + chan);
 
 	/* FIXME: get latest only when primary PDU without Aux PDUs */
