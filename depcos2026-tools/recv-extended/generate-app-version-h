@@ -18,6 +18,8 @@ VERSION="g${GIT_HASH}${DIRTY}"
 
 # Write the macro
 
+mkdir -p build/
+
 cat <<EOF > "$HEADER_FILE"
 #ifndef APP_VERSION_H
 #define APP_VERSION_H
