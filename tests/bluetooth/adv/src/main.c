@@ -9,6 +9,16 @@
 #include <zephyr/bluetooth/hci.h>
 
 #include <zephyr/ztest.h>
+#include <zephyr/bluetooth/chan_idx.h>
+
+/* Provide definitions for depcos2026 channel index variables */
+uint8_t last_channel_index1;
+uint8_t last_channel_index1_ext;
+uint8_t last_channel_index2;
+uint8_t force_channel_index1;
+uint8_t last_channel_index_set1;
+uint8_t force_channel_index_std1;
+uint8_t last_channel_index_std_set1;
 
 #define DEVICE_NAME CONFIG_BT_DEVICE_NAME
 #define DEVICE_NAME_LEN (sizeof(DEVICE_NAME) - 1)
