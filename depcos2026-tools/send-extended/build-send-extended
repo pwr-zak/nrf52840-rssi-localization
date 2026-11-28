@@ -1,0 +1,35 @@
+#!/bin/bash
+
+set -x
+
+set -e
+
+
+local_build1() {
+
+	(cd . ; ./generate-app-version-h)
+	version_string=`awk '/APP_GIT_HASH/ {print $3}' build/app-version.h | sed -e 's,",,g'`
+
+time west build \
+	-b promicro_nrf52840/nrf52840/uf2
+	#	projects/recv-extended
+	cp build/zephyr/zephyr.uf2 \
+		send-extended_${version_string}.uf2
+	
+	#cp builddir-recv-extended/zephyr/zephyr.uf2 \
+	#	projects/recv-extended/recv-extended-$version_string.uf2
+}
+
+if [ "x$1" == "x-w" ] ; then
+	while true ; do
+		local_build1
+
+		inotifywait -e modify \
+			prj.conf \
+			src/main.c
+
+		wait
+	done
+else
+	local_build1
+fi
