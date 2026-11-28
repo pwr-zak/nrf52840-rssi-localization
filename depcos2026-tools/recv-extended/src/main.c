@@ -41,6 +41,7 @@ uint8_t force_channel_index1 = 0;
 uint8_t force_channel_index_std1 = 0;
 uint8_t last_channel_index_std_set1 = 0;
 uint8_t last_channel_index1;
+uint8_t last_channel_index1_ext;
 uint8_t last_channel_index2;
 
 

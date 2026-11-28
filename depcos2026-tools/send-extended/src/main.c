@@ -90,6 +90,7 @@ uint8_t last_channel_index_set1;
 uint8_t force_channel_index_std1;
 uint8_t last_channel_index_std_set1;
 uint8_t last_channel_index1;
+uint8_t last_channel_index1_ext;
 uint8_t last_channel_index2;
 uint8_t standard0_or_extended1;
 uint8_t manual0_or_auto1;
@@ -511,7 +512,17 @@ int run_auto_manual(void) {
 
         keep_wait_loop = 1;
 
-        if(manual0_or_auto1) {
+        if (force_channel_index1) {
+            /* A forced secondary advertising channel must not fall back
+             * to primary advertising channels in automatic mode.
+             */
+            if (!standard0_or_extended1) {
+                printk("Forced secondary channel active, staying in extended advertising mode\n");
+            }
+            standard0_or_extended1 = 1;
+            run1(&bt_data_device_name, 60, 540);
+        }
+        else if(manual0_or_auto1) {
             standard0_or_extended1 = 0;
             run1(&bt_data_device_name, 60, 540);
             standard0_or_extended1 = 1;
