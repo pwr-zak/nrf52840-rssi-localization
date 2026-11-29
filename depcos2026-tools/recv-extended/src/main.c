@@ -162,7 +162,7 @@ static void scan_recv(const struct bt_le_scan_recv_info *info, struct net_buf_si
         // TODO: dorobic filtrowanie
          //   if( buf->len == 9 && strncmp(buf->data+4, "PWr", 3))            
         printk("chan_idx: %2i rssi: %3i addr: %s tx_power: %4i primary phy: %3i secondary phy: %3i\n", 
-            last_channel_index1, 
+            last_channel_index1_ext, 
             info->rssi, 
             addr_str,
             (int)info->tx_power,
